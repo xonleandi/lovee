@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>❤️ Сюрприз для любимой ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 25%, #be185d 50%, #f43f5e 75%, #f97316 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 45px 35px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            animation: floatIn 1s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #fff, #ffd6e8, #ffb347);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff477e, #ff8c5a);
+            border: none;
+            color: white;
+            padding: 14px 35px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            margin: 10px 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .surprise-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(255, 240, 245, 0.95);
+            border-radius: 25px;
+            animation: bounceZoom 0.6s ease;
+            color: #333;
+        }
+
+        @keyframes bounceZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .surprise-text {
+            font-size: 1.3em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            border-left: 5px solid #ff477e;
+            font-style: italic;
+            animation: slideRight 0.5s ease;
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .days-counter {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        .days-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .days-number {
+            font-size: 4em;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+
+        .days-unit {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .music-player {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .music-btn {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 18px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .surprise-text {
+                font-size: 1.1em;
+            }
+            .days-number {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="mainTitle">💖 ДЛЯ МОЕЙ ЛЮБИМОЙ 💖</h1>
+    <div class="subtitle">✨ Ты — моя вселенная ✨</div>
+
+    <div>
+        <button class="btn" onclick="openMainSurprise()">🎁 ОТКРЫТЬ СЮРПРИЗ 🎁</button>
+        <button class="btn" onclick="showRandomCompliment()">💬 КОМПЛИМЕНТ ДНЯ</button>
+    </div>
+
+    <div id="mainSurprise" class="surprise-box">
+        <div class="surprise-text">
+            🌟 Ты — моё вдохновение! 🌟<br>
+            Спасибо, что делаешь мою жизнь ярче.
+        </div>
+        
+        <button class="btn" onclick="showDeeperSecret()" style="font-size: 1em; padding: 10px 25px;">
+            💝 УЗНАТЬ САМОЕ ГЛАВНОЕ 💝
+        </button>
+        
+        <div id="deepSecret" class="hidden-message">
+            💌 Я люблю тебя!<br>
+            Ты — моя самая любимая девочка,<br>
+            которую я никогда не разлюблю 💻❤️
+        </div>
+    </div>
+
+    <div class="days-counter">
+        <div class="days-label">❤️ Мы вместе уже ❤️</div>
+        <div class="days-number" id="daysTogether">0</div>
+        <div class="days-unit" id="daysUnit">дней</div>
+        <div class="days-label" style="margin-top: 8px;">счастья и любви 💕</div>
+    </div>
+
+    <div class="music-player">
+        <button class="btn music-btn" onclick="playLoveSound()">🎵 МЕЛОДИЯ ЛЮБВИ 🎵</button>
+        <span id="musicStatus" style="color: white; font-size: 0.8em;">(нажми)</span>
+    </div>
+</div>
+
+<script>
+    // ======================== НАСТРОЙКИ (ИЗМЕНИТЕ ЭТО!) ========================
+    // Имя девушки
+    const HER_NAME = " ЛЮБИМОЙ ДИШКИ";  // ← НАПИШИТЕ ЕЁ ИМЯ
+    
+    // ДАТА НАЧАЛА ОТНОШЕНИЙ (МЕСЯЦ ОТ 1 ДО 12!)
+    const START_YEAR = 2024;      // ← ГОД
+    const START_MONTH = 9;        // ← МЕСЯЦ (1=январь, 2=февраль, 3=март...)
+    const START_DAY = 16;          // ← ДЕНЬ
+    
+    // Применяем имя
+    document.getElementById('mainTitle').innerHTML = `💖 ДЛЯ МОЕЙ ${HER_NAME} 💖`;
+    
+    // ======================== СЧЁТЧИК ДНЕЙ (РАБОТАЕТ С МЕСЯЦАМИ 1-12) ========================
+    function calculateDaysTogether() {
+        // Вычитаем 1 из месяца, потому что JS считает с 0
+        const startDate = new Date(START_YEAR, START_MONTH - 1, START_DAY);
+        const today = new Date();
+        const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        
+        const differenceMs = todayDate - startDate;
+        const daysTogether = Math.floor(differenceMs / (1000 * 60 * 60 * 24));
+        
+        return daysTogether >= 0 ? daysTogether : 0;
+    }
+    
+    function getDayEnding(days) {
+        if (days % 10 === 1 && days % 100 !== 11) return 'день';
+        if (days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20)) return 'дня';
+        return 'дней';
+    }
+    
+    function updateDaysCounter() {
+        const days = calculateDaysTogether();
+        const counterElement = document.getElementById('daysTogether');
+        const unitElement = document.getElementById('daysUnit');
+        
+        if (counterElement) counterElement.innerText = days;
+        if (unitElement) unitElement.innerText = getDayEnding(days);
+    }
+    
+    updateDaysCounter();
+    setInterval(updateDaysCounter, 3600000);
+    
+    // ======================== ОСТАЛЬНЫЕ ФУНКЦИИ ========================
+    function openMainSurprise() {
+        const box = document.getElementById('mainSurprise');
+        if (box.style.display === 'block') {
+            showToast(`${HER_NAME}, ты уже заглядывала сюда! 😊`);
+            createSparkles(20);
+        } else {
+            box.style.display = 'block';
+            createFireworks(50);
+            createFloatingHearts(40);
+            showToast(`Привет, ${HER_NAME}! Это для тебя 💖`);
+        }
+    }
+    
+    function showDeeperSecret() {
+        const secret = document.getElementById('deepSecret');
+        if (secret.style.display === 'block') {
+            showToast("Ты самое дорогое, что у меня есть! ❤️");
+        } else {
+            secret.style.display = 'block';
+            createFireworks(60);
+            createFloatingHearts(80);
+            showToast("САМЫЙ ГЛАВНЫЙ СЕКРЕТ ОТКРЫТ! 💋");
+        }
+    }
+    
+    const personalCompliments = [
+        `У тебя самая красивая улыбка, ${HER_NAME} 😊`,
+        `Ты делаешь мой мир ярче ✨`,
+        `Люблю твой смех - он как музыка 🎵`,
+        `Ты невероятно умная и талантливая 🌟`,
+        `С тобой даже дождь становится солнцем ☀️`,
+        `Твои глаза заставляют моё сердце биться быстрее 💓`,
+        `Ты - лучшее, что случилось в моей жизни 💎`,
+        `Рядом с тобой я становлюсь лучше 📈`,
+        `Твоя забота согревает меня 🤗`,
+        `Я люблю тебя просто за то, что ты есть 💖`
+    ];
+    
+    function showRandomCompliment() {
+        const randomIndex = Math.floor(Math.random() * personalCompliments.length);
+        showToast(personalCompliments[randomIndex]);
+        createSparkles(15);
+    }
+    
+    function createFireworks(count = 40) {
+        const icons = ['✨', '⭐', '💥', '🎆', '🌟', '💫'];
+        for (let i = 0; i < count; i++) {
+            const fw = document.createElement('div');
+            fw.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            fw.style.position = 'fixed';
+            fw.style.left = Math.random() * window.innerWidth + 'px';
+            fw.style.bottom = '-30px';
+            fw.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            fw.style.animation = `shootUp ${Math.random() * 1.5 + 1}s ease-out forwards`;
+            document.body.appendChild(fw);
+            setTimeout(() => fw.remove(), 2000);
+        }
+    }
+    
+    function createFloatingHearts(count = 30) {
+        const hearts = ['❤️', '💖', '💗', '💓', '💘', '💝', '💕', '💞'];
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = '100%';
+            heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+            heart.style.animation = `floatUp ${Math.random() * 2 + 2}s ease-out forwards`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    }
+    
+    function createSparkles(count = 20) {
+        for (let i = 0; i < count; i++) {
+            const s = document.createElement('div');
+            s.innerHTML = '✨';
+            s.style.position = 'fixed';
+            s.style.left = Math.random() * window.innerWidth + 'px';
+            s.style.top = Math.random() * window.innerHeight + 'px';
+            s.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            s.style.animation = `fadeOut 0.8s ease-out forwards`;
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 800);
+        }
+    }
+    
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.innerText = message;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = 'rgba(0,0,0,0.85)';
+        toast.style.backdropFilter = 'blur(10px)';
+        toast.style.color = 'white';
+        toast.style.padding = '12px 25px';
+        toast.style.borderRadius = '50px';
+        toast.style.fontSize = '16px';
+        toast.style.fontWeight = 'bold';
+        toast.style.zIndex = '100000';
+        toast.style.animation = 'toastIn 0.3s ease';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.animation = 'toastOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+    
+    function playLoveSound() {
+        try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = 523.25;
+            gain.gain.value = 0.15;
+            osc.start();
+            setTimeout(() => { osc.frequency.value = 659.25; }, 150);
+            setTimeout(() => { osc.frequency.value = 783.99; }, 300);
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 1);
+            osc.stop(audioCtx.currentTime + 1);
+            document.getElementById('musicStatus').innerHTML = "🎶 звучит 🎶";
+            setTimeout(() => {
+                document.getElementById('musicStatus').innerHTML = "💕 любовь 💕";
+            }, 1500);
+        } catch(e) {}
+    }
+    
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            showToast(`Привет, ${HER_NAME}! 👋 Нажимай на кнопки ❤️`);
+        }, 1000);
+        createFloatingHearts(10);
+    });
+    
+    let clickCount = 0;
+    document.querySelector('.card').addEventListener('click', (e) => {
+        if(e.target.tagName === 'BUTTON') return;
+        clickCount++;
+        if(clickCount === 5) {
+            createFireworks(100);
+            createFloatingHearts(100);
+            showToast(`💎 СЕКРЕТ! ${HER_NAME}, ТЫ НЕВЕРОЯТНА! 💎`);
+            clickCount = 0;
+        }
+        setTimeout(() => { clickCount = 0; }, 3000);
+    });
+    
+    const styles = document.createElement('style');
+    styles.textContent = `
+        @keyframes shootUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(0.3); opacity: 0; }
+        }
+        @keyframes fadeOut {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(-50%) translateY(0); }
+            to { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+    `;
+    document.head.appendChild(styles);
+</script>
+</body>
+</html>
